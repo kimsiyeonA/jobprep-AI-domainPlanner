@@ -67,7 +67,9 @@ class SqliteRecorder:
         ev, run_id, at, p = msg["event"], msg["run_id"], msg["at"], msg["payload"]
         if ev == "session.start":
             with connect() as db:
-                db.execute("INSERT OR REPLACE INTO run_logs (id, kind, title, conditions, started_at, user_id) VALUES (?,?,?,?,?,?)",
+                db.execute("INSERT INTO run_logs (id, kind, title, conditions, started_at, user_id) VALUES (?,?,?,?,?,?) "
+                           "ON CONFLICT(id) DO UPDATE SET kind=excluded.kind, title=excluded.title, "
+                           "conditions=excluded.conditions, started_at=excluded.started_at, user_id=excluded.user_id",
                            (run_id, p.get("kind", "search"), p.get("title") or search_title(p.get("conditions") or {}),
                             dumps(p.get("conditions") or {}), at, p.get("user") or _cur() or ""))
             return

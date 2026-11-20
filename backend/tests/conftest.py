@@ -2,6 +2,8 @@
 import sys
 from pathlib import Path
 
+import os
+
 import httpx
 import pytest
 
@@ -21,7 +23,13 @@ def fake_keys(monkeypatch, tmp_path):
     monkeypatch.setenv("DEV_USER", "tester")                     # 기존 테스트는 한 사용자로 (로그인 테스트는 따로 비움)
     for k in ("GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET"):        # 내 PC .env 의 Google 설정이 테스트에 섞이지 않게
         monkeypatch.setenv(k, "")
+    # Postgres 로도 같은 테스트: TEST_DATABASE_URL=postgresql://… python -m pytest -q  (없으면 SQLite 임시 파일)
+    monkeypatch.setenv("DATABASE_URL", os.environ.get("TEST_DATABASE_URL", ""))
     get_settings.cache_clear()
+    if os.environ.get("TEST_DATABASE_URL"):
+        from app.db.database import connect
+        with connect() as db:                                     # 테스트마다 빈 DB
+            db.execute("TRUNCATE run_events, run_logs, records RESTART IDENTITY CASCADE")
     from app.db import store
     tok = store.set_user("dev-tester")                           # API 를 거치지 않고 부르는 테스트도 같은 사용자로
     yield

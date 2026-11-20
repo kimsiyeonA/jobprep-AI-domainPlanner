@@ -8,7 +8,7 @@
 from contextvars import ContextVar
 from datetime import datetime, timedelta, timezone
 
-from app.db.database import connect, dumps, loads
+from app.db.database import ORDER_COL, connect, dialect, dumps, loads
 
 SCOPED = {"case", "saved", "plan", "todo", "resume", "talent", "interview", "settings", "google", "qa", "review",
           "pview", "manual", "seq", "calendar"}
@@ -50,7 +50,7 @@ def get(kind: str, id) -> dict | None:
 
 def list_(kind: str) -> list[dict]:
     with connect() as db:
-        rows = db.execute("SELECT data FROM records WHERE kind=? ORDER BY rowid", (_k(kind),)).fetchall()
+        rows = db.execute(f"SELECT data FROM records WHERE kind=? ORDER BY {ORDER_COL[dialect()]}", (_k(kind),)).fetchall()
     return [loads(r["data"]) for r in rows]
 
 
@@ -74,12 +74,18 @@ def next_id(kind: str) -> int:
     return n
 
 
+def _rename_kind(db, src: str, dst: str) -> int:
+    """종류 이름을 바꾼다 — 받는 쪽에 같은 id 가 이미 있으면 그 줄은 그대로 둔다 (SQLite UPDATE OR IGNORE 와 같은 결과, 두 DB 공통 SQL)."""
+    return db.execute("UPDATE records SET kind=? WHERE kind=? AND id NOT IN (SELECT id FROM records WHERE kind=?)",
+                      (dst, src, dst)).rowcount
+
+
 def move_user(src: str, dst: str) -> int:
     """src 사용자의 데이터를 dst 로 옮긴다 (DEV_USER 로 쓰다가 Google 로 처음 로그인했을 때)."""
     n = 0
     with connect() as db:
         for kind in SCOPED:
-            n += db.execute("UPDATE OR IGNORE records SET kind=? WHERE kind=?", (f"{kind}@{dst}", f"{kind}@{src}")).rowcount
+            n += _rename_kind(db, f"{kind}@{src}", f"{kind}@{dst}")
         n += db.execute("UPDATE run_logs SET user_id=? WHERE user_id=?", (dst, src)).rowcount
     return n
 
@@ -89,6 +95,6 @@ def adopt_legacy(uid: str) -> int:
     n = 0
     with connect() as db:
         for kind in SCOPED:
-            n += db.execute("UPDATE OR IGNORE records SET kind=? WHERE kind=?", (f"{kind}@{uid}", kind)).rowcount
+            n += _rename_kind(db, kind, f"{kind}@{uid}")
         n += db.execute("UPDATE run_logs SET user_id=? WHERE user_id=''", (uid,)).rowcount
     return n

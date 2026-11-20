@@ -1,0 +1,8 @@
+[주의] 제출(lab.ssafy.com) push 를 먼저 끝낸 뒤 적용하세요.
+
+1) 이 폴더 "안의" 파일을 프로젝트 맨 위에 덮어쓰기
+   새 파일: render.yaml, netlify.toml, docs/배포_가이드.md, frontend/src/utils/wakeServer.js
+2) 패키지 설치 (Postgres 연결용 — 내 PC 는 안 써도 설치만)
+   cd backend && pip install -r requirements.txt
+3) 확인: python -m pytest -q  → 163 passed  /  cd ../frontend && npm run build
+4) 그다음은 docs/배포_가이드.md 의 0 → 5 순서대로 (GitHub → Neon → Render → Netlify → 주소 맞추기)

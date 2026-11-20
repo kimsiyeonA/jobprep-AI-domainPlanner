@@ -42,6 +42,7 @@ class Settings(BaseSettings):
     max_replan: int = 3
     calendar_provider: str = "auto"   # 일정 Tool 구현체 (F3023): auto(연결돼 있으면 Google) · local · google
     db_path: str = ""          # 비우면 backend/data/app.db (SQLite 파일 — git 에 올리지 않음)
+    database_url: str = ""     # 배포: Neon 등 Postgres 주소 (postgresql://…?sslmode=require). 있으면 SQLite 대신 이걸 쓴다
     agent_llm: str = "auto"
     http_timeout: float = 15.0
     timezone: str = "Asia/Seoul"

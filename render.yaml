@@ -1,0 +1,40 @@
+# Render 블루프린트 — 백엔드(FastAPI)만. 화면은 Netlify (netlify.toml). 자세한 순서: docs/배포_가이드.md
+services:
+  - type: web
+    name: jobprep-api
+    runtime: python
+    plan: free
+    region: singapore              # 한국에서 가장 가까운 리전 (공공데이터 API 응답도 빠름)
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips "*"
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: COOKIE_SECURE          # https 에서만 로그인 쿠키
+        value: "true"
+      - key: DEV_USER               # 배포에서는 반드시 비움 (로그인 없이 들어오는 길 막기)
+        value: ""
+      - key: CALENDAR_PROVIDER
+        value: auto
+      # 아래는 Render 화면에서 직접 입력 (sync: false = 저장소에 값을 두지 않음)
+      - key: DATABASE_URL           # Neon 연결 주소 postgresql://…?sslmode=require
+        sync: false
+      - key: FRONTEND_URL           # https://<사이트>.netlify.app
+        sync: false
+      - key: GOOGLE_REDIRECT_URI    # https://<사이트>.netlify.app/api/auth/google/callback
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: RECRUITMENT_KEY
+        sync: false
+      - key: BIZ_KEY
+        sync: false
+      - key: WORK24_KEY
+        sync: false
+      - key: GMS_API_KEY            # 비워 두면 규칙 대역으로 동작
+        sync: false

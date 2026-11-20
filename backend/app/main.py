@@ -33,6 +33,7 @@ def health() -> dict:
         "ok": True,
         "data": {
             "status": "up",
+            "db": "postgres" if s.database_url else "sqlite",
             "keys": {
                 "recruitment": bool(s.recruitment_key),
                 "biz": bool(s.biz_key),
