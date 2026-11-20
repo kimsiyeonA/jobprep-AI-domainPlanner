@@ -1,0 +1,23 @@
+"""1단계 — 첫 서버와 /docs
+
+실행:
+    uvicorn step1_hello:app --reload
+
+확인:
+    http://localhost:8000         JSON 이 보인다
+    http://localhost:8000/docs    자동으로 만들어진 API 문서
+"""
+from fastapi import FastAPI
+
+app = FastAPI()
+
+# 가벼운 / 경로 매핑을 해보자
+@app.get("/")
+def home():
+    # dict 변환 -> JSON
+    return {"message":"Movie Planner API"}
+
+@app.get("/hello")
+def home():
+    # dict 변환 -> JSON
+    return {"hello":"hello SSAFY"}

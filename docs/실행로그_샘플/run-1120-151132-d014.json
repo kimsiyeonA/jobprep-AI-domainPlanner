@@ -1,0 +1,49 @@
+{
+  "id": "run-1120-151132-d014",
+  "kind": "qa",
+  "title": "공고 질문 · 한국원자력안전기술원",
+  "status": "ok",
+  "status_label": "성공",
+  "total_ms": 1706,
+  "tool_calls": 0,
+  "llm_calls": 1,
+  "replans": 0,
+  "errors": 0,
+  "summary": "한국원자력안전기술원 공고의 질문을 조회해 1건을 확인했고, 응답으로 통과 처리했어요. 별도의 오류나 지연은 기록되지 않았고, [replan] 줄도 없어 재계획은 없었어요.",
+  "conditions": {},
+  "started_at": "2026-11-20T15:11:32.467+09:00",
+  "finished_at": "2026-11-20T15:11:34.173+09:00",
+  "events": [
+    {
+      "id": 389,
+      "at": "2026-11-20T15:11:34.167+09:00",
+      "node": "llm",
+      "step": "설명 문장",
+      "input": "gpt-5.4-nano",
+      "result": "성공",
+      "ms": 1695,
+      "tone": "ok",
+      "payload": {
+        "purpose": "Text",
+        "model": "gpt-5.4-nano",
+        "ok": true,
+        "ms": 1695
+      }
+    },
+    {
+      "id": 390,
+      "at": "2026-11-20T15:11:34.173+09:00",
+      "node": "respond",
+      "step": "응답",
+      "input": "",
+      "result": "1건 · 통과 1",
+      "ms": null,
+      "tone": "ok",
+      "payload": {
+        "total": 1,
+        "passed": 1,
+        "stop": null
+      }
+    }
+  ]
+}

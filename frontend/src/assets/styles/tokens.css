@@ -1,0 +1,26 @@
+/* 페이퍼 테마 디자인 토큰 — 색·글꼴·모서리는 여기서만 바꾼다 */
+:root {
+  --bg: #f5f0e6;
+  --sf: #fffcf6;      /* surface */
+  --sf2: #faf5ec;     /* soft surface */
+  --ink: #2a2620;
+  --mut: #5f574b;
+  --line: #e2d8c6;
+
+  --ac: #8c3b1f;      /* accent */
+  --onac: #fffcf6;
+  --acs: #f3e2d6;     /* accent soft */
+  --aci: #6e2c15;     /* accent ink */
+
+  --oks: #e5eedc; --oki: #3f5e1f;
+  --ws: #f8e3c8;  --wi: #7a3e06;
+  --es: #fbe7e3;  --ei: #8f1d14;
+  --nt: #ece5d8;
+  --hl: #f6dfa3;
+
+  --r: 4px;
+  --rs: 3px;
+
+  --font-body: 'Noto Sans KR', sans-serif;
+  --font-head: 'Noto Serif KR', serif;
+}

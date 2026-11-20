@@ -1,0 +1,341 @@
+{
+  "id": "run-1120-152104-596e",
+  "kind": "search",
+  "title": "정보통신 · 신입 · 부산 · 정규직 찾기",
+  "status": "warn",
+  "status_label": "재계획 1",
+  "total_ms": 13367,
+  "tool_calls": 7,
+  "llm_calls": 7,
+  "replans": 1,
+  "errors": 0,
+  "summary": "부산·신입·정규직 조건에 맞춰 공공기관 채용공고를 찾기 위해 search_job_postings로 먼저 조회했어요(0건). 이어 [replan]으로 지역을 부산 → 전국으로 넓혀 다시 조회했고, 그중 3건을 대상으로 기관 정보(get_institution_info)와 직무 역량(get_job_competencies)을 확인한 뒤 매칭 계산으로 모두 통과했어요. 조회 지연이나 오류는 기록되지 않았어요.",
+  "conditions": {
+    "ncs": "R600020",
+    "careers": [
+      "R2010"
+    ],
+    "autoReplan": false,
+    "relax": [
+      "region"
+    ],
+    "relaxRegions": [],
+    "relaxMinDays": null,
+    "regions": [
+      "부산"
+    ],
+    "hireTypes": [
+      "R1010"
+    ],
+    "minDays": 7,
+    "keywords": [],
+    "skills": [],
+    "education": null,
+    "salary": null
+  },
+  "started_at": "2026-11-20T15:21:04.430+09:00",
+  "finished_at": "2026-11-20T15:21:17.797+09:00",
+  "events": [
+    {
+      "id": 508,
+      "at": "2026-11-20T15:21:06.226+09:00",
+      "node": "llm",
+      "step": "Tool 선택",
+      "input": "gpt-5.4-nano",
+      "result": "성공",
+      "ms": 1786,
+      "tone": "ok",
+      "payload": {
+        "purpose": "Plan",
+        "model": "gpt-5.4-nano",
+        "ok": true,
+        "ms": 1786
+      }
+    },
+    {
+      "id": 509,
+      "at": "2026-11-20T15:21:06.234+09:00",
+      "node": "planner",
+      "step": "조건 분석 · Tool 선택",
+      "input": "먼저 주어진 조건(부산, 경력 R2010, 고용형태 R1010 등)에 맞는 ‘공공기관 채용공고 후보’를 찾기 위해 search_job_postings를 호출합니다. 이후 0건이 아니면, 통과한 공고의 기관 사업을 확인하기 위해 get_institution_info로 기관의 실제 사업/인재상 정보를 가져옵니다. 마지막으로 해당 공고의 직무 역량(NCS 능력단위)을 근거로 제시하기 위해 get_job_competencies를 호출합니다(공고가 정해져 있을 때는 해당 공고의 ncs_major를 반영하도록).",
+      "result": "search_job_postings, get_institution_info, get_job_competencies",
+      "ms": 1800,
+      "tone": "ok",
+      "payload": {
+        "tools": [
+          "search_job_postings",
+          "get_institution_info",
+          "get_job_competencies"
+        ],
+        "reason": "먼저 주어진 조건(부산, 경력 R2010, 고용형태 R1010 등)에 맞는 ‘공공기관 채용공고 후보’를 찾기 위해 search_job_postings를 호출합니다. 이후 0건이 아니면, 통과한 공고의 기관 사업을 확인하기 위해 get_institution_info로 기관의 실제 사업/인재상 정보를 가져옵니다. 마지막으로 해당 공고의 직무 역량(NCS 능력단위)을 근거로 제시하기 위해 get_job_competencies를 호출합니다(공고가 정해져 있을 때는 해당 공고의 ncs_major를 반영하도록).",
+        "competency_keywords": []
+      }
+    },
+    {
+      "id": 510,
+      "at": "2026-11-20T15:21:06.811+09:00",
+      "node": "tool",
+      "step": "search_job_postings",
+      "input": "ncs_codes=R600020 · regions=부산 · hire_types=R1010 · career=무관 · career_codes=R2010 · min_days_left=0 · limit=100",
+      "result": "0건 · NO_RESULT",
+      "ms": 567,
+      "tone": "warn",
+      "payload": {
+        "tool": "search_job_postings",
+        "ok": false,
+        "code": "NO_RESULT",
+        "count": null,
+        "ms": 567
+      }
+    },
+    {
+      "id": 511,
+      "at": "2026-11-20T15:21:06.819+09:00",
+      "node": "replan",
+      "step": "재계획 1",
+      "input": "지역: 부산 → 전국",
+      "result": "다시 조회",
+      "ms": null,
+      "tone": "warn",
+      "payload": {
+        "kind": "region",
+        "relaxed": "지역",
+        "from": "부산",
+        "to": "전국",
+        "requery": true,
+        "step": 1
+      }
+    },
+    {
+      "id": 512,
+      "at": "2026-11-20T15:21:07.374+09:00",
+      "node": "tool",
+      "step": "search_job_postings",
+      "input": "ncs_codes=R600020 · hire_types=R1010 · career=무관 · career_codes=R2010 · min_days_left=0 · limit=100",
+      "result": "3건",
+      "ms": 550,
+      "tone": "ok",
+      "payload": {
+        "tool": "search_job_postings",
+        "ok": true,
+        "code": null,
+        "count": 3,
+        "ms": 550
+      }
+    },
+    {
+      "id": 513,
+      "at": "2026-11-20T15:21:07.682+09:00",
+      "node": "tool",
+      "step": "get_institution_info",
+      "input": "inst_code=C0112 · limit=5",
+      "result": "0건 · NO_RESULT",
+      "ms": 293,
+      "tone": "warn",
+      "payload": {
+        "tool": "get_institution_info",
+        "ok": false,
+        "code": "NO_RESULT",
+        "count": null,
+        "ms": 293
+      }
+    },
+    {
+      "id": 514,
+      "at": "2026-11-20T15:21:08.557+09:00",
+      "node": "llm",
+      "step": "역량 키워드 고르기",
+      "input": "gpt-5.4-nano",
+      "result": "성공",
+      "ms": 871,
+      "tone": "ok",
+      "payload": {
+        "purpose": "Keywords",
+        "model": "gpt-5.4-nano",
+        "ok": true,
+        "ms": 871
+      }
+    },
+    {
+      "id": 515,
+      "at": "2026-11-20T15:21:09.665+09:00",
+      "node": "tool",
+      "step": "get_job_competencies",
+      "input": "keywords=신용보증,여신심사,리스크관리 · limit=5 · ncs_major=20",
+      "result": "0건 · NO_MATCH_IN_FIELD",
+      "ms": 1102,
+      "tone": "warn",
+      "payload": {
+        "tool": "get_job_competencies",
+        "ok": false,
+        "code": "NO_MATCH_IN_FIELD",
+        "count": null,
+        "ms": 1102
+      }
+    },
+    {
+      "id": 516,
+      "at": "2026-11-20T15:21:09.942+09:00",
+      "node": "tool",
+      "step": "get_institution_info",
+      "input": "inst_code=C0234 · limit=5",
+      "result": "4건",
+      "ms": 270,
+      "tone": "ok",
+      "payload": {
+        "tool": "get_institution_info",
+        "ok": true,
+        "code": null,
+        "count": 4,
+        "ms": 270
+      }
+    },
+    {
+      "id": 517,
+      "at": "2026-11-20T15:21:11.107+09:00",
+      "node": "llm",
+      "step": "역량 키워드 고르기",
+      "input": "gpt-5.4-nano",
+      "result": "성공",
+      "ms": 1159,
+      "tone": "ok",
+      "payload": {
+        "purpose": "Keywords",
+        "model": "gpt-5.4-nano",
+        "ok": true,
+        "ms": 1159
+      }
+    },
+    {
+      "id": 518,
+      "at": "2026-11-20T15:21:11.633+09:00",
+      "node": "tool",
+      "step": "get_job_competencies",
+      "input": "keywords=회계,전산운영 · limit=5 · ncs_major=20",
+      "result": "2건",
+      "ms": 521,
+      "tone": "ok",
+      "payload": {
+        "tool": "get_job_competencies",
+        "ok": true,
+        "code": null,
+        "count": 2,
+        "ms": 521
+      }
+    },
+    {
+      "id": 519,
+      "at": "2026-11-20T15:21:12.623+09:00",
+      "node": "llm",
+      "step": "역량 키워드 고르기",
+      "input": "gpt-5.4-nano",
+      "result": "성공",
+      "ms": 983,
+      "tone": "ok",
+      "payload": {
+        "purpose": "Keywords",
+        "model": "gpt-5.4-nano",
+        "ok": true,
+        "ms": 983
+      }
+    },
+    {
+      "id": 520,
+      "at": "2026-11-20T15:21:13.536+09:00",
+      "node": "tool",
+      "step": "get_job_competencies",
+      "input": "keywords=문서작성,회계처리,자산관리 · limit=5 · ncs_major=20",
+      "result": "1건",
+      "ms": 906,
+      "tone": "ok",
+      "payload": {
+        "tool": "get_job_competencies",
+        "ok": true,
+        "code": null,
+        "count": 1,
+        "ms": 906
+      }
+    },
+    {
+      "id": 521,
+      "at": "2026-11-20T15:21:13.542+09:00",
+      "node": "judge",
+      "step": "매칭 계산",
+      "input": "3건 코드 판정",
+      "result": "통과 3 · 키워드 불일치 0 · 제외 0",
+      "ms": 5,
+      "tone": "ok",
+      "payload": {
+        "total": 3,
+        "passed": 3,
+        "mismatch": 0,
+        "excluded": 0
+      }
+    },
+    {
+      "id": 522,
+      "at": "2026-11-20T15:21:15.007+09:00",
+      "node": "llm",
+      "step": "설명 문장",
+      "input": "gpt-5.4-nano",
+      "result": "성공",
+      "ms": 1457,
+      "tone": "ok",
+      "payload": {
+        "purpose": "Text",
+        "model": "gpt-5.4-nano",
+        "ok": true,
+        "ms": 1457
+      }
+    },
+    {
+      "id": 523,
+      "at": "2026-11-20T15:21:16.243+09:00",
+      "node": "llm",
+      "step": "설명 문장",
+      "input": "gpt-5.4-nano",
+      "result": "성공",
+      "ms": 1228,
+      "tone": "ok",
+      "payload": {
+        "purpose": "Text",
+        "model": "gpt-5.4-nano",
+        "ok": true,
+        "ms": 1228
+      }
+    },
+    {
+      "id": 524,
+      "at": "2026-11-20T15:21:17.791+09:00",
+      "node": "llm",
+      "step": "설명 문장",
+      "input": "gpt-5.4-nano",
+      "result": "성공",
+      "ms": 1541,
+      "tone": "ok",
+      "payload": {
+        "purpose": "Text",
+        "model": "gpt-5.4-nano",
+        "ok": true,
+        "ms": 1541
+      }
+    },
+    {
+      "id": 525,
+      "at": "2026-11-20T15:21:17.797+09:00",
+      "node": "respond",
+      "step": "응답",
+      "input": "",
+      "result": "3건 · 통과 3",
+      "ms": null,
+      "tone": "ok",
+      "payload": {
+        "total": 3,
+        "passed": 3,
+        "stop": null,
+        "replans": 1,
+        "tool_calls": 7
+      }
+    }
+  ]
+}

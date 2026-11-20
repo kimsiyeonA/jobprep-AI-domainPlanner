@@ -1,0 +1,110 @@
+{
+  "id": "run-1120-152204-47dd",
+  "kind": "search",
+  "title": "정보통신 · 신입 · 부산 · 정규직 찾기",
+  "status": "err",
+  "status_label": "API_KEY_MISSING",
+  "total_ms": 1825,
+  "tool_calls": 1,
+  "llm_calls": 1,
+  "replans": 0,
+  "errors": 1,
+  "summary": "부산의 정보통신 신입 정규직(고용형태 R1010, 경력 무관/ R2010) 공공기관 채용공고를 찾기 위해 NCS 코드(R600020)로 search_job_postings를 조회했어요. 다만 서버 인증키(API_KEY_MISSING)가 설정되지 않아 공고 조회 결과를 받지 못하고 응답으로 “서버에 인증키가 설정되지 않았어요” 오류가 났어요. 재계획은 없었어요.",
+  "conditions": {
+    "ncs": "R600020",
+    "careers": [
+      "R2010"
+    ],
+    "autoReplan": false,
+    "relax": [],
+    "relaxRegions": [],
+    "relaxMinDays": null,
+    "regions": [
+      "부산"
+    ],
+    "hireTypes": [
+      "R1010"
+    ],
+    "minDays": 7,
+    "keywords": [],
+    "skills": [],
+    "education": null,
+    "salary": null
+  },
+  "started_at": "2026-11-20T15:22:04.629+09:00",
+  "finished_at": "2026-11-20T15:22:06.454+09:00",
+  "events": [
+    {
+      "id": 526,
+      "at": "2026-11-20T15:22:06.426+09:00",
+      "node": "llm",
+      "step": "Tool 선택",
+      "input": "gpt-5.4-nano",
+      "result": "성공",
+      "ms": 1784,
+      "tone": "ok",
+      "payload": {
+        "purpose": "Plan",
+        "model": "gpt-5.4-nano",
+        "ok": true,
+        "ms": 1784
+      }
+    },
+    {
+      "id": 527,
+      "at": "2026-11-20T15:22:06.439+09:00",
+      "node": "planner",
+      "step": "조건 분석 · Tool 선택",
+      "input": "먼저 주어진 조건(부산, R2010 경력, 고용형태 R1010, NCS R600020 등)에 맞는 공공기관 채용공고 후보를 찾기 위해 search_job_postings를 호출한다. 후보 공고 중 통과(=검색 결과 확보)된 공고에 대해서는 기관의 실제 사업을 파악해야 지원동기·자소서 근거로 활용 가능하므로 get_institution_info를 inst_code로 호출한다. 마지막으로 해당 공고의 직무 역량(NCS 능력단위)을 확인해 사용자 역량 매칭 근거를 만들기 위해 get_job_competencies를 호출한다.",
+      "result": "search_job_postings, get_institution_info, get_job_competencies",
+      "ms": 1805,
+      "tone": "ok",
+      "payload": {
+        "tools": [
+          "search_job_postings",
+          "get_institution_info",
+          "get_job_competencies"
+        ],
+        "reason": "먼저 주어진 조건(부산, R2010 경력, 고용형태 R1010, NCS R600020 등)에 맞는 공공기관 채용공고 후보를 찾기 위해 search_job_postings를 호출한다. 후보 공고 중 통과(=검색 결과 확보)된 공고에 대해서는 기관의 실제 사업을 파악해야 지원동기·자소서 근거로 활용 가능하므로 get_institution_info를 inst_code로 호출한다. 마지막으로 해당 공고의 직무 역량(NCS 능력단위)을 확인해 사용자 역량 매칭 근거를 만들기 위해 get_job_competencies를 호출한다.",
+        "competency_keywords": []
+      }
+    },
+    {
+      "id": 528,
+      "at": "2026-11-20T15:22:06.448+09:00",
+      "node": "tool",
+      "step": "search_job_postings",
+      "input": "ncs_codes=R600020 · regions=부산 · hire_types=R1010 · career=무관 · career_codes=R2010 · min_days_left=0 · limit=100",
+      "result": "API_KEY_MISSING",
+      "ms": 0,
+      "tone": "err",
+      "payload": {
+        "tool": "search_job_postings",
+        "ok": false,
+        "code": "API_KEY_MISSING",
+        "count": null,
+        "ms": 0
+      }
+    },
+    {
+      "id": 529,
+      "at": "2026-11-20T15:22:06.454+09:00",
+      "node": "respond",
+      "step": "응답",
+      "input": "",
+      "result": "서버에 인증키가 설정되지 않았어요.",
+      "ms": null,
+      "tone": "err",
+      "payload": {
+        "total": 0,
+        "passed": 0,
+        "stop": {
+          "code": "API_KEY_MISSING",
+          "message": "서버에 인증키가 설정되지 않았어요."
+        },
+        "replans": 0,
+        "tool_calls": 1
+      }
+    }
+  ]
+}

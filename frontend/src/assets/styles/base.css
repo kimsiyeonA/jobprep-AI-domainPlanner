@@ -1,0 +1,44 @@
+/* 전역 기본 스타일 + 여러 컴포넌트가 함께 쓰는 유틸 클래스 */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.55;
+}
+h1, h2, h3, .serif { font-family: var(--font-head); }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--aci); }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+.mut { color: var(--mut); }
+.sm { font-size: 12px; }
+.soft { background: var(--sf2); }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* 페이지 공통 컨테이너 */
+.page { padding: 20px 24px 28px; display: flex; flex-direction: column; gap: 16px; }
+.page--narrow { max-width: 980px; margin: 0 auto; width: 100%; }
+.row { display: flex; flex-direction: row; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.main-col { flex: 999 1 560px; min-width: 0; }
+.side-col { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; align-content: start; }
+
+/* 입력 */
+.input {
+  width: 100%; min-width: 0;
+  border: 1px solid var(--line); border-radius: var(--rs);
+  padding: 10px 12px; background: var(--sf);
+}
+.input:focus-visible, .btn:focus-visible, a:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+
+table { border-collapse: collapse; width: 100%; }
+th { font-weight: 500; text-align: left; color: var(--mut); font-size: 12px; }
+.table-wrap { overflow-x: auto; }
+.tr { border-top: 1px solid var(--line); }
+.dday { font-weight: 700; color: var(--aci); }

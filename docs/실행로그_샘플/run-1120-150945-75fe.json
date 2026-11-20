@@ -1,0 +1,302 @@
+{
+  "id": "run-1120-150945-75fe",
+  "kind": "search",
+  "title": "정보통신 · 신입 · 정규직 찾기",
+  "status": "ok",
+  "status_label": "성공",
+  "total_ms": 13386,
+  "tool_calls": 6,
+  "llm_calls": 7,
+  "replans": 0,
+  "errors": 0,
+  "summary": "먼저 NCS(R600020), 고용형태(정규직), 경력무관 조건으로 공고를 검색한 뒤(search_job_postings), 통과된 공고의 기관 정보를 조회(get_institution_info)하고 직무 역량을 불러오기 위해 get_job_competencies를 호출했어요. 첫 get_institution_info 결과는 0건(NO_RESULT)이라 다른 inst_code로 재조회했으며, 이후 get_job_competencies에서는 키워드별로 매칭 결과가 나와 3건 모두 통과 처리했어요. [replan] 줄은 없어서 재계획은 없었어요.",
+  "conditions": {
+    "ncs": "R600020",
+    "careers": [
+      "R2010"
+    ],
+    "autoReplan": false,
+    "relax": [],
+    "relaxRegions": [],
+    "relaxMinDays": null,
+    "regions": [],
+    "hireTypes": [
+      "R1010"
+    ],
+    "minDays": 7,
+    "keywords": [],
+    "skills": [],
+    "education": null,
+    "salary": null
+  },
+  "started_at": "2026-11-20T15:09:45.366+09:00",
+  "finished_at": "2026-11-20T15:09:58.752+09:00",
+  "events": [
+    {
+      "id": 369,
+      "at": "2026-11-20T15:09:47.538+09:00",
+      "node": "llm",
+      "step": "Tool 선택",
+      "input": "gpt-5.4-nano",
+      "result": "성공",
+      "ms": 2161,
+      "tone": "ok",
+      "payload": {
+        "purpose": "Plan",
+        "model": "gpt-5.4-nano",
+        "ok": true,
+        "ms": 2161
+      }
+    },
+    {
+      "id": 370,
+      "at": "2026-11-20T15:09:47.542+09:00",
+      "node": "planner",
+      "step": "조건 분석 · Tool 선택",
+      "input": "먼저 주어진 NCS(R600020), 경력/직군(R2010), 고용형태(R1010), 최소 마감 여유(7일) 조건으로 지원 가능한 공공기관 ‘공고 후보’를 찾아야 하므로 search_job_postings를 호출한다. 이후 통과(선정)된 공고에 대해 기관의 실제 사업을 파악하기 위해 get_institution_info를 호출한다(inst_code는 search_job_postings 결과 그대로 사용). 마지막으로 해당 직무/희망 직무에 필요한 지식·기술·태도(NCS 능력단위)를 근거로 제시하려면 get_job_competencies를 호출한다(선정 공고가 있으면 ncs_major를 함께 넣어 다른 분야 결과를 제외).",
+      "result": "search_job_postings, get_institution_info, get_job_competencies",
+      "ms": 2173,
+      "tone": "ok",
+      "payload": {
+        "tools": [
+          "search_job_postings",
+          "get_institution_info",
+          "get_job_competencies"
+        ],
+        "reason": "먼저 주어진 NCS(R600020), 경력/직군(R2010), 고용형태(R1010), 최소 마감 여유(7일) 조건으로 지원 가능한 공공기관 ‘공고 후보’를 찾아야 하므로 search_job_postings를 호출한다. 이후 통과(선정)된 공고에 대해 기관의 실제 사업을 파악하기 위해 get_institution_info를 호출한다(inst_code는 search_job_postings 결과 그대로 사용). 마지막으로 해당 직무/희망 직무에 필요한 지식·기술·태도(NCS 능력단위)를 근거로 제시하려면 get_job_competencies를 호출한다(선정 공고가 있으면 ncs_major를 함께 넣어 다른 분야 결과를 제외).",
+        "competency_keywords": []
+      }
+    },
+    {
+      "id": 371,
+      "at": "2026-11-20T15:09:48.143+09:00",
+      "node": "tool",
+      "step": "search_job_postings",
+      "input": "ncs_codes=R600020 · hire_types=R1010 · career=무관 · career_codes=R2010 · min_days_left=0 · limit=100",
+      "result": "3건",
+      "ms": 592,
+      "tone": "ok",
+      "payload": {
+        "tool": "search_job_postings",
+        "ok": true,
+        "code": null,
+        "count": 3,
+        "ms": 592
+      }
+    },
+    {
+      "id": 372,
+      "at": "2026-11-20T15:09:48.419+09:00",
+      "node": "tool",
+      "step": "get_institution_info",
+      "input": "inst_code=C0112 · limit=5",
+      "result": "0건 · NO_RESULT",
+      "ms": 270,
+      "tone": "warn",
+      "payload": {
+        "tool": "get_institution_info",
+        "ok": false,
+        "code": "NO_RESULT",
+        "count": null,
+        "ms": 270
+      }
+    },
+    {
+      "id": 373,
+      "at": "2026-11-20T15:09:49.838+09:00",
+      "node": "llm",
+      "step": "역량 키워드 고르기",
+      "input": "gpt-5.4-nano",
+      "result": "성공",
+      "ms": 1413,
+      "tone": "ok",
+      "payload": {
+        "purpose": "Keywords",
+        "model": "gpt-5.4-nano",
+        "ok": true,
+        "ms": 1413
+      }
+    },
+    {
+      "id": 374,
+      "at": "2026-11-20T15:09:50.605+09:00",
+      "node": "tool",
+      "step": "get_job_competencies",
+      "input": "keywords=신용보증,심사,재무분석 · limit=5 · ncs_major=20",
+      "result": "0건 · NO_MATCH_IN_FIELD",
+      "ms": 762,
+      "tone": "warn",
+      "payload": {
+        "tool": "get_job_competencies",
+        "ok": false,
+        "code": "NO_MATCH_IN_FIELD",
+        "count": null,
+        "ms": 762
+      }
+    },
+    {
+      "id": 375,
+      "at": "2026-11-20T15:09:50.865+09:00",
+      "node": "tool",
+      "step": "get_institution_info",
+      "input": "inst_code=C0234 · limit=5",
+      "result": "4건",
+      "ms": 253,
+      "tone": "ok",
+      "payload": {
+        "tool": "get_institution_info",
+        "ok": true,
+        "code": null,
+        "count": 4,
+        "ms": 253
+      }
+    },
+    {
+      "id": 376,
+      "at": "2026-11-20T15:09:51.998+09:00",
+      "node": "llm",
+      "step": "역량 키워드 고르기",
+      "input": "gpt-5.4-nano",
+      "result": "성공",
+      "ms": 1127,
+      "tone": "ok",
+      "payload": {
+        "purpose": "Keywords",
+        "model": "gpt-5.4-nano",
+        "ok": true,
+        "ms": 1127
+      }
+    },
+    {
+      "id": 377,
+      "at": "2026-11-20T15:09:52.804+09:00",
+      "node": "tool",
+      "step": "get_job_competencies",
+      "input": "keywords=안전기술,문서작성,정보보호 · limit=5 · ncs_major=20",
+      "result": "5건",
+      "ms": 801,
+      "tone": "ok",
+      "payload": {
+        "tool": "get_job_competencies",
+        "ok": true,
+        "code": null,
+        "count": 5,
+        "ms": 801
+      }
+    },
+    {
+      "id": 378,
+      "at": "2026-11-20T15:09:53.956+09:00",
+      "node": "llm",
+      "step": "역량 키워드 고르기",
+      "input": "gpt-5.4-nano",
+      "result": "성공",
+      "ms": 1148,
+      "tone": "ok",
+      "payload": {
+        "purpose": "Keywords",
+        "model": "gpt-5.4-nano",
+        "ok": true,
+        "ms": 1148
+      }
+    },
+    {
+      "id": 379,
+      "at": "2026-11-20T15:09:54.737+09:00",
+      "node": "tool",
+      "step": "get_job_competencies",
+      "input": "keywords=안전관리,회계,전산운영 · limit=5 · ncs_major=20",
+      "result": "2건",
+      "ms": 775,
+      "tone": "ok",
+      "payload": {
+        "tool": "get_job_competencies",
+        "ok": true,
+        "code": null,
+        "count": 2,
+        "ms": 775
+      }
+    },
+    {
+      "id": 380,
+      "at": "2026-11-20T15:09:54.743+09:00",
+      "node": "judge",
+      "step": "매칭 계산",
+      "input": "3건 코드 판정",
+      "result": "통과 3 · 키워드 불일치 0 · 제외 0",
+      "ms": 5,
+      "tone": "ok",
+      "payload": {
+        "total": 3,
+        "passed": 3,
+        "mismatch": 0,
+        "excluded": 0
+      }
+    },
+    {
+      "id": 381,
+      "at": "2026-11-20T15:09:56.004+09:00",
+      "node": "llm",
+      "step": "설명 문장",
+      "input": "gpt-5.4-nano",
+      "result": "성공",
+      "ms": 1251,
+      "tone": "ok",
+      "payload": {
+        "purpose": "Text",
+        "model": "gpt-5.4-nano",
+        "ok": true,
+        "ms": 1251
+      }
+    },
+    {
+      "id": 382,
+      "at": "2026-11-20T15:09:57.507+09:00",
+      "node": "llm",
+      "step": "설명 문장",
+      "input": "gpt-5.4-nano",
+      "result": "성공",
+      "ms": 1497,
+      "tone": "ok",
+      "payload": {
+        "purpose": "Text",
+        "model": "gpt-5.4-nano",
+        "ok": true,
+        "ms": 1497
+      }
+    },
+    {
+      "id": 383,
+      "at": "2026-11-20T15:09:58.746+09:00",
+      "node": "llm",
+      "step": "설명 문장",
+      "input": "gpt-5.4-nano",
+      "result": "성공",
+      "ms": 1233,
+      "tone": "ok",
+      "payload": {
+        "purpose": "Text",
+        "model": "gpt-5.4-nano",
+        "ok": true,
+        "ms": 1233
+      }
+    },
+    {
+      "id": 384,
+      "at": "2026-11-20T15:09:58.752+09:00",
+      "node": "respond",
+      "step": "응답",
+      "input": "",
+      "result": "3건 · 통과 3",
+      "ms": null,
+      "tone": "ok",
+      "payload": {
+        "total": 3,
+        "passed": 3,
+        "stop": null,
+        "replans": 0,
+        "tool_calls": 6
+      }
+    }
+  ]
+}
