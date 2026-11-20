@@ -1,0 +1,53 @@
+# ─────────────────────────────────────────────
+# 취업준비 플래너 (AI 코어 프로젝트 3회차) .gitignore
+# ─────────────────────────────────────────────
+
+# 비밀 정보 (NF3001) — 어느 폴더에 있든 절대 올리지 않는다
+.env
+.env.*
+!.env.example
+
+# Google Calendar 연동 (심화 F3023) — OAuth 키와 발급된 토큰
+credentials.json
+client_secret*.json
+token.json
+token.pickle
+
+# Python 가상환경 · 캐시
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 데이터베이스 (계획 · 실행 로그 · 케이스) — 실행하면 다시 만들어짐
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# 실행 로그 파일 (제출용 실행 로그 샘플은 docs/logs_sample/ 에 따로 둔다)
+logs/
+*.log
+
+# 2회차에서 가져올 Vector DB (심화 F3022) — 원본 데이터로 다시 만들 수 있음
+chroma_db/
+chroma_db_*/
+
+# 프론트엔드 (Vue 등을 쓸 경우)
+node_modules/
+dist/
+.vite/
+npm-debug.log*
+
+# 교육 자료 (대외비) — 프로젝트 명세서 PDF 등은 저장소에 두지 않는다
+*명세서*.pdf
+*프로젝트_명세*.pdf
+
+# OS · 편집기
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
